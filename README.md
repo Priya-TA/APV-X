@@ -1,84 +1,106 @@
 # APV-X
-XSS Vulnerability Scanner
-A lightweight, Python-based security tool for detecting Cross-Site Scripting (XSS) vulnerabilities in web applications. It crawls target websites, identifies input forms, injects common XSS payloads, and produces a structured vulnerability report.
+# XSS Vulnerability Scanner
 
-Disclaimer: This tool is intended for authorized security testing only. Do not use it against systems you do not own or have explicit permission to test. Unauthorized scanning may be illegal.
+This is a Python-based tool that scans websites for Cross-Site Scripting (XSS) vulnerabilities. It identifies potential XSS vulnerabilities by submitting common XSS payloads to forms and analyzing responses.
 
+> **Disclaimer:** This tool is intended for authorized security testing only. Do not use it against systems you do not own or have explicit written permission to test. Unauthorized scanning may be illegal.
 
-Features
+## Features
 
-Automated Form Discovery — Detects and enumerates all HTML forms across crawled pages.
-XSS Payload Injection — Submits a curated set of common XSS payloads to discovered input fields.
-Website Crawling — Recursively traverses internal links from a given entry point to maximize coverage.
-Vulnerability Reporting — Generates a structured plaintext report listing all detected vulnerabilities, associated payloads, and affected URLs.
+- **XSS Payload Injection:** Uses a curated set of common XSS payloads to test whether input fields are vulnerable to script injection.
+- **Form Scanning:** Automatically detects and enumerates forms on webpages and tests them for XSS vulnerabilities.
+- **Website Crawling:** Recursively crawls internal links from a given entry point, scanning all reachable pages for XSS vulnerabilities.
+- **Scan Reports:** Generates a detailed, structured report of all discovered vulnerabilities, including the payloads used and affected URLs.
 
+## Requirements
 
-Requirements
+- Python 3.x
+- `requests` library
+- `beautifulsoup4` library
 
-Python 3.x
-requests
-beautifulsoup4
+To install the necessary dependencies, run:
 
+```
+pip install requests beautifulsoup4
+```
 
-Installation
-1. Clone the repository:
-bashgit clone https://github.com/yourusername/xss-scanner.git
+## Usage
+
+1. Clone this repository:
+
+```
+git clone https://github.com/yourusername/xss-scanner.git
 cd xss-scanner
-2. Install dependencies:
-bashpip install requests beautifulsoup4
+```
 
-Usage
-Run the scanner:
-bashpython xss_scanner.py
-Enter the target URL when prompted:
+2. Run the script:
+
+```
+python xss_scanner.py
+```
+
+3. Enter the URL of the website you wish to scan when prompted.
+
+Example:
+
+```
 Enter the URL to scan: https://example.com
-The tool will crawl the site, test all discovered forms, and save a report upon completion.
+```
 
-Example Output
+4. The tool will crawl the website, scan for forms, submit payloads to those forms, and generate a scan report.
+
+5. The report will be saved as `xss_scan_report.txt`.
+
+## Example Output
+
+```
 Enter the URL to scan: https://example.com
 
 🔍 Crawling website to find pages...
    - Found page: https://example.com/contact
 
-🔍 Scanning https://example.com/contact for XSS vulnerabilities...
+🔍 Scanning https://example.com/contact (contact) for XSS vulnerabilities...
 
-✅ Vulnerability detected: https://example.com/contact
-   Form:    contact
-   Payload: <script>alert('XSS')</script>
+✅ XSS found: https://example.com/contact (contact) with payload: <script>alert('XSS')</script>
 
 📄 Scan report saved as xss_scan_report.txt
+```
 
-Report Format
-The generated report (xss_scan_report.txt) documents each confirmed vulnerability with the following structure:
-XSS Vulnerability Scan Report
-Target: https://example.com
-Generated: 2025-01-01 12:00:00
+## Report Format
+
+The generated report contains a structured list of discovered XSS vulnerabilities, including the location (e.g., form name or URL), the payload that was successful, and the URL where the vulnerability was detected.
+
+```
+XSS Vulnerability Scan Report for https://example.com
 ==================================================
 
-[VULNERABILITY #1]
-URL:     https://example.com/contact
-Form:    contact
+Vulnerability in contact: https://example.com/contact
 Payload: <script>alert('XSS')</script>
 
---------------------------------------------------
-Total vulnerabilities found: 1
+...
+```
 
-Project Structure
+## Project Structure
+
+```
 xss-scanner/
 ├── xss_scanner.py       # Main scanner script
 ├── xss_scan_report.txt  # Generated after each scan run
 └── README.md
+```
 
-Contributing
+## Contributing
+
 Contributions are welcome. To get started:
 
-Fork the repository.
-Create a feature branch: git checkout -b feature/your-feature-name
-Commit your changes: git commit -m "Add: description of change"
-Push to your branch: git push origin feature/your-feature-name
-Open a Pull Request.
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes with a descriptive message: `git commit -m "Add: description of change"`
+4. Push to your branch: `git push origin feature/your-feature-name`
+5. Open a Pull Request for review.
 
 Please ensure all changes are tested and do not introduce regressions.
 
-License
-This project is licensed under the MIT License.
+## License
+
+This project is licensed under the [MIT License](LICENSE).
